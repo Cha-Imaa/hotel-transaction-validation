@@ -12,9 +12,6 @@ from src.anomaly_detector import run_anomaly_detection
 from src.ai_reasoner import run_ai_reasoning
 from src.exporter import save_outputs
 
-# create the data folder
-os.makedirs("data", exist_ok=True)
-
 def parse_args():
     parser = argparse.ArgumentParser(description="Hotel booking transaction validation pipeline")
     parser.add_argument("--input", required=True, help="Path to input CSV")

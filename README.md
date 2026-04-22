@@ -30,15 +30,24 @@ hotel-validation-pipeline/
 ## Setup
 
 ```bash
+# clone the repository
+git clone https://github.com/Cha-Imaa/hotel-transaction-validation.git
+
+# move into the project folder
+cd hotel-transaction-validation
+
 # create and activate a virtual environment
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+source venv/bin/activate       
 
 # install dependencies
 pip install -r requirements.txt
 
 # add your OpenAI API key
 echo "GPT_API_KEY=your-key-here" > .env
+
+# create a folder for the data
+mkdir data
 
 # place your input file in data/
 cp /path/to/transactions_validation_dataset.csv data/transactions_validation_dataset.csv

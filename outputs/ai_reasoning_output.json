@@ -1,8 +1,8 @@
 {
-  "overall_summary": "The dataset reflects significant anomalies in hotel booking transactions, with a total of 30 flagged transactions indicating various data quality issues. The majority of these transactions carry a high severity rating (24 out of 30), highlighting critical concerns that need immediate attention.\n\nThe most urgent issues arise from transactions T10, T12, T30, and T44, which show negative revenue, invalid room counts, or check-in dates preceding booking dates. These transactions should be prioritized for review and correction, as they indicate fundamental errors in the booking process that could lead to financial discrepancies.\n\nPatterns emerge in the dataset, particularly the frequent occurrence of duplicate transactions (T17, T18, T47, T48) and cases of missing values (seen in T7, T8, and T9). Moreover, several transactions exhibit similar flags or anomalies, suggesting potential systemic issues or repeated data entry errors.\n\nTo address these concerns, the data team should thoroughly investigate the identified transactions to verify the accuracy of recorded information. Implementing rigorous data validation processes during transaction entry and reviewing system integrations to minimize human error could prove beneficial. Additionally, a comprehensive analysis of historical data may help in refining pricing strategies and enhancing overall data integrity.",
+  "overall_summary": "The dataset presents multiple flagged hotel booking transactions, with a significant number highlighting serious issues, indicated by a high severity breakdown: 23 transactions rated as high and 7 as medium. The most critical problems include negative revenue, zero revenue for confirmed bookings, invalid room nights, and date discrepancies where check-in occurs before booking. \n\nTransactions T10, T11, T12, and T28 warrant immediate attention due to their severity, highlighting systemic errors potentially linked to data entry mistakes or system malfunctions. The presence of repeated flags, such as \"MISSING_VALUE\" in transactions T29, T30, T8, and others, suggests a pattern indicative of lapses in the booking process across various entries.\n\nRecommended actions for the data team include a thorough review of transactions flagged for high severity, focusing on data integrity checks and correcting entries for negative or zero revenue. Additionally, enhancing data validation processes during input could mitigate recurring errors related to missing values and date discrepancies. Investigating the systems used for booking management and implementing stricter controls could further safeguard against such anomalies in the future.",
   "severity_breakdown": {
-    "HIGH": 24,
-    "MEDIUM": 6,
+    "HIGH": 23,
+    "MEDIUM": 7,
     "LOW": 0
   },
   "per_transaction": [
@@ -17,9 +17,9 @@
         "ADR_IQR_OUTLIER"
       ],
       "ai_reasoning": {
-        "explanation": "The transaction has negative revenue and average daily rate (ADR), which indicates a serious error in recording.",
-        "likely_cause": "The transaction may have been incorrectly entered or a refund might have been improperly processed.",
-        "corrective_action": "Investigate the transaction details to determine if it was a recording mistake or a legitimate refund, and correct the revenue values accordingly.",
+        "explanation": "The transaction contains negative revenue and an average daily rate (ADR) that is also negative, indicating a serious issue.",
+        "likely_cause": "The negative values may result from incorrect data entry or a processing error.",
+        "corrective_action": "Review and correct the transaction to ensure revenue and ADR are positive values, validating any associated bookings.",
         "severity": "HIGH"
       }
     },
@@ -31,9 +31,9 @@
       ],
       "anomalies": [],
       "ai_reasoning": {
-        "explanation": "The transaction has a revenue amount but reports zero room nights, which is inconsistent.",
-        "likely_cause": "This may be due to an input error or a potential booking of a non-room service.",
-        "corrective_action": "Verify the booking details to ensure they accurately reflect the room nights booked, and correct as necessary.",
+        "explanation": "The transaction has a confirmed status with zero room nights, which is inconsistent with the revenue reported.",
+        "likely_cause": "This may indicate a booking error or a potential fraud attempt, as customers typically cannot be charged without a booked room.",
+        "corrective_action": "Investigate the transaction for possible fraud, correct the room nights to reflect the actual booking or void the transaction if invalid.",
         "severity": "HIGH"
       }
     },
@@ -48,9 +48,9 @@
         "ADR_IQR_OUTLIER"
       ],
       "ai_reasoning": {
-        "explanation": "The transaction has a confirmed booking with zero revenue and an average daily rate of zero, indicating a significant error.",
-        "likely_cause": "This may be due to a system error or manual entry mistake resulting in unrecorded charges.",
-        "corrective_action": "Investigate the booking process and rectify the revenue and ADR values to reflect the actual charges for the stay.",
+        "explanation": "The transaction has zero revenue despite being confirmed and booking room nights.",
+        "likely_cause": "This could indicate a booking error or potential system glitch, possibly a promotional error leading to a zeroed out revenue.",
+        "corrective_action": "Investigate the booking system for errors related to this transaction and ensure that zero revenue transactions are flagged for review or correct the booking manually if valid.",
         "severity": "HIGH"
       }
     },
@@ -61,9 +61,9 @@
       ],
       "anomalies": [],
       "ai_reasoning": {
-        "explanation": "The check-in date precedes the booking date, which is not permissible.",
-        "likely_cause": "The booking was likely entered with the check-in date before the actual booking date due to a data entry error.",
-        "corrective_action": "Correct the check-in date to be on or after the booking date.",
+        "explanation": "The check-in date is before the booking date, indicating a rule violation.",
+        "likely_cause": "Data entry error where the booking date was incorrectly recorded after the check-in date.",
+        "corrective_action": "Adjust the booking date to be on or after the check-in date.",
         "severity": "HIGH"
       }
     },
@@ -74,9 +74,9 @@
       ],
       "anomalies": [],
       "ai_reasoning": {
-        "explanation": "The check-in date is before the booking date, which is not possible.",
-        "likely_cause": "Data entry error or system glitch leading to incorrect date recording.",
-        "corrective_action": "Investigate and correct the check-in and booking dates to ensure check-in is on or after the booking date.",
+        "explanation": "The check-in date precedes the booking date, which is not possible.",
+        "likely_cause": "An error in the data entry or booking system logic that allowed an invalid sequence of dates.",
+        "corrective_action": "Update the check-in date to be on or after the booking date.",
         "severity": "HIGH"
       }
     },
@@ -88,9 +88,9 @@
       ],
       "anomalies": [],
       "ai_reasoning": {
-        "explanation": "The transaction has a negative number of room nights, which is not valid for hotel bookings.",
-        "likely_cause": "This could be due to data entry error or incorrect booking calculations.",
-        "corrective_action": "Correct the room nights to reflect the actual number of nights booked, ensuring it is a positive value.",
+        "explanation": "The transaction has negative room nights, indicating a logical error in the data.",
+        "likely_cause": "This could be due to a data entry error or an issue with how cancellations are recorded.",
+        "corrective_action": "Correct the room nights to reflect the appropriate number as zero for a cancelled booking.",
         "severity": "HIGH"
       }
     },
@@ -101,9 +101,9 @@
       ],
       "anomalies": [],
       "ai_reasoning": {
-        "explanation": "This transaction is flagged as a duplicate transaction, indicating it may have been recorded more than once.",
-        "likely_cause": "The transaction might have been unintentionally entered multiple times due to a system error or user mistake.",
-        "corrective_action": "Review the transaction history to confirm if this transaction is indeed a duplicate and remove or correct the extra entry.",
+        "explanation": "The transaction has been flagged as a duplicate transaction.",
+        "likely_cause": "This could be due to a system error where the same booking was processed multiple times.",
+        "corrective_action": "Investigate the transaction logs to confirm if this booking was indeed duplicated and remove the duplicate if confirmed.",
         "severity": "HIGH"
       }
     },
@@ -114,9 +114,9 @@
       ],
       "anomalies": [],
       "ai_reasoning": {
-        "explanation": "The transaction has been flagged as a duplicate transaction.",
-        "likely_cause": "This may have occurred due to a system error that recorded the same transaction more than once.",
-        "corrective_action": "Investigate for other instances of the transaction ID and remove the duplicate entry from the system.",
+        "explanation": "The transaction is flagged as a duplicate transaction.",
+        "likely_cause": "The same customer may have made multiple bookings for the same stay dates, possibly leading to duplicate entry in the system.",
+        "corrective_action": "Investigate the transaction history for customer C17 to verify if this transaction has already been recorded; if so, remove or correct the duplicate entry.",
         "severity": "HIGH"
       }
     },
@@ -127,9 +127,9 @@
         "SAME_CUSTOMER_DATE_DIFF_REVENUE"
       ],
       "ai_reasoning": {
-        "explanation": "The same customer has made a booking on the same date with a significantly different revenue amount.",
-        "likely_cause": "The customer may have made multiple bookings with varying rates that require investigation.",
-        "corrective_action": "Review the customer's booking history for the same date to verify the legitimacy of the transactions and check for potential duplicates.",
+        "explanation": "The same customer has bookings on the same date with different revenue amounts, which could indicate a potential revenue gap or fraud.",
+        "likely_cause": "The customer might have multiple active reservations or there is a mistake in the revenue reporting.",
+        "corrective_action": "Investigate other transactions associated with the customer for potential duplicates or anomalies in revenue.",
         "severity": "HIGH"
       }
     },
@@ -140,9 +140,9 @@
         "SAME_CUSTOMER_DATE_DIFF_REVENUE"
       ],
       "ai_reasoning": {
-        "explanation": "The transaction has the same customer booking on a different date with a significant revenue difference which may indicate a possible issue.",
-        "likely_cause": "The customer may have made a duplicate booking or a mistake in their reservation process.",
-        "corrective_action": "Verify with the customer whether this transaction is a duplicate or if there was an error in the booking process.",
+        "explanation": "The transaction appears to have a significant revenue discrepancy for the same customer on a different date.",
+        "likely_cause": "This could indicate a potential error in pricing or fraudulent activity if the same customer has a booking with similar details on different dates with differing revenues.",
+        "corrective_action": "Review customer booking history and transaction patterns to verify pricing integrity and investigate for potential fraud.",
         "severity": "HIGH"
       }
     },
@@ -156,9 +156,9 @@
         "ADR_IQR_OUTLIER"
       ],
       "ai_reasoning": {
-        "explanation": "The average daily rate (ADR) of $5000 for a single room night is unusually high compared to typical hotel rates.",
-        "likely_cause": "This could be a data entry error or a fraudulent transaction involving artificially inflated pricing.",
-        "corrective_action": "Review the transaction for verification of the pricing and investigate the customer's booking history for discrepancies.",
+        "explanation": "The average daily rate (ADR) is excessively high for a single room night, indicating potential financial inconsistency.",
+        "likely_cause": "This may indicate a potential data entry error or an anomaly related to pricing strategy.",
+        "corrective_action": "Review the pricing policies and validate the ADR against market standards; investigate the customer's booking context.",
         "severity": "HIGH"
       }
     },
@@ -172,9 +172,9 @@
         "ADR_IQR_OUTLIER"
       ],
       "ai_reasoning": {
-        "explanation": "The average daily rate (ADR) is unusually high compared to typical market rates, indicating a potential pricing error or fraud.",
-        "likely_cause": "Pricing may have been set incorrectly, either due to an error in the system or unauthorized manipulation.",
-        "corrective_action": "Investigate the pricing setup for this hotel, review historical ADR data, and verify the legitimacy of the transaction with the booking source.",
+        "explanation": "The average daily rate (ADR) of $4000 for a single room night is out of the typical range for the hotel.",
+        "likely_cause": "The high ADR may indicate a potential pricing error or fraudulent booking.",
+        "corrective_action": "Investigate the pricing for similar room types and verify the legitimacy of the transaction.",
         "severity": "HIGH"
       }
     },
@@ -186,9 +186,9 @@
         "ADR_IQR_OUTLIER"
       ],
       "ai_reasoning": {
-        "explanation": "The average daily rate (ADR) of $20.00 for a confirmed booking is significantly lower than typical market rates, indicating a potential pricing error or fraudulent transaction.",
-        "likely_cause": "The transaction may have been entered with erroneous data or may represent a fraudulent booking at an unrealistically low price.",
-        "corrective_action": "Review the booking for data entry errors and verify the legitimacy of the customer and transaction details.",
+        "explanation": "The revenue per room night is significantly below the expected range, indicating a potential pricing error.",
+        "likely_cause": "An incorrect average daily rate (ADR) may have been applied, leading to an outlier in revenue.",
+        "corrective_action": "Review and adjust the ADR for this transaction to align with market rates and recalculate revenue accordingly.",
         "severity": "HIGH"
       }
     },
@@ -199,9 +199,9 @@
         "ADR_IQR_OUTLIER"
       ],
       "ai_reasoning": {
-        "explanation": "The average daily rate (ADR) of $25 is significantly lower than typical market rates for this hotel, indicating a potential pricing error or unusual discount.",
-        "likely_cause": "The ADR of $25 may have resulted from a promotional rate or a data entry error.",
-        "corrective_action": "Review the rate policies for this booking and verify if the ADR aligns with expected pricing for similar dates.",
+        "explanation": "The average daily rate (ADR) of $25 is an outlier compared to typical pricing for the hotel.",
+        "likely_cause": "A mispricing in the system or an unexpected promotional discount.",
+        "corrective_action": "Review and verify the pricing strategy for the hotel and adjust the ADR if necessary.",
         "severity": "MEDIUM"
       }
     },
@@ -212,10 +212,10 @@
         "ADR_IQR_OUTLIER"
       ],
       "ai_reasoning": {
-        "explanation": "The average daily rate (ADR) is flagged as an outlier, indicating it may be unreasonably low compared to typical rates.",
-        "likely_cause": "The low ADR could be due to an error in pricing, special promotion, or data entry mistake.",
-        "corrective_action": "Review the ADR against historical data and check for pricing errors or special promotions that justify the rate.",
-        "severity": "MEDIUM"
+        "explanation": "The average daily rate (ADR) is an outlier, suggesting the revenue does not align with typical pricing for the hotel.",
+        "likely_cause": "This could be due to an error in pricing, a promotional rate that was applied incorrectly, or a potential duplicate charge.",
+        "corrective_action": "Review the hotel's pricing strategy and booking details for accuracy and investigate if this rate was mistakenly set or charged.",
+        "severity": "HIGH"
       }
     },
     {
@@ -225,10 +225,10 @@
       ],
       "anomalies": [],
       "ai_reasoning": {
-        "explanation": "The transaction involves a same-day booking for a relatively high revenue amount without prior notice.",
-        "likely_cause": "This could indicate a potential fraud scenario as the customer booked and checked in on the same day.",
-        "corrective_action": "Investigate the customer's payment method and history, and verify the customer's identity to confirm legitimacy.",
-        "severity": "HIGH"
+        "explanation": "The transaction involves a same-day booking, which can raise concerns about the legitimacy of the reservation.",
+        "likely_cause": "This may be a frequent occurrence for late bookings, but it could also indicate potential misuse or fraud.",
+        "corrective_action": "Review the customer's booking history and verify the transaction to ensure it aligns with typical customer behavior.",
+        "severity": "MEDIUM"
       }
     },
     {
@@ -242,9 +242,9 @@
         "ADR_IQR_OUTLIER"
       ],
       "ai_reasoning": {
-        "explanation": "The transaction shows an extremely high average daily rate (ADR) and revenue which are out of range for typical hotel bookings.",
-        "likely_cause": "This could be due to a data entry error or fraudulent activity.",
-        "corrective_action": "Investigate the transaction for potential fraud or correct the booking details if it was entered incorrectly.",
+        "explanation": "The average daily rate (ADR) of $100,000.00 for a single room night is highly abnormal and suggests a potential error or fraud.",
+        "likely_cause": "This could be a data entry error or a fraudulent transaction to siphon funds.",
+        "corrective_action": "Investigate the booking for legitimacy, potentially reach out to the customer for confirmation and review system logs for any anomalies during transaction processing.",
         "severity": "HIGH"
       }
     },
@@ -257,9 +257,9 @@
       ],
       "anomalies": [],
       "ai_reasoning": {
-        "explanation": "The transaction is missing key revenue and room night values, and it indicates an invalid number of room nights.",
-        "likely_cause": "Data entry error or incomplete transaction processing.",
-        "corrective_action": "Review and update the transaction with the correct revenue and room night details.",
+        "explanation": "The transaction has missing revenue and ADR values, and the room nights are recorded as zero.",
+        "likely_cause": "This may be due to an incomplete data entry or a system error during transaction processing.",
+        "corrective_action": "Investigate the booking process for errors, ensure that all required values are captured appropriately, and update the transaction with the correct financial details.",
         "severity": "HIGH"
       }
     },
@@ -274,9 +274,9 @@
         "REVENUE_IQR_OUTLIER"
       ],
       "ai_reasoning": {
-        "explanation": "The transaction shows a negative revenue value, which indicates a potential error or fraudulent activity.",
-        "likely_cause": "The negative revenue could result from an accidental input error or an attempt to issue a refund without a corresponding charge.",
-        "corrective_action": "Investigate the transaction for possible fraud or input errors and correct the revenue value accordingly.",
+        "explanation": "The transaction has a negative revenue amount, which is not valid for a confirmed booking.",
+        "likely_cause": "This could be due to an error in entering the transaction, such as incorrect data input or a system error.",
+        "corrective_action": "Investigate the transaction to correct the revenue value, ensuring it reflects a valid positive amount associated with the booking.",
         "severity": "HIGH"
       }
     },
@@ -287,9 +287,9 @@
         "REVENUE_IQR_OUTLIER"
       ],
       "ai_reasoning": {
-        "explanation": "The transaction has been flagged as a revenue outlier based on the interquartile range, indicating an unusual revenue amount.",
-        "likely_cause": "This could be caused by incorrect pricing or data entry errors leading to an abnormally high average daily rate (ADR).",
-        "corrective_action": "Review the booking details for accuracy, particularly the pricing structure and comparability to similar transactions.",
+        "explanation": "The transaction shows a revenue outlier based on the interquartile range analysis, indicating it may be an unusually high charge.",
+        "likely_cause": "This may be due to either a legitimate pricing error or a potential fraud attempt.",
+        "corrective_action": "Investigate the booking details and verify the pricing with hotel management to confirm the legitimacy of the charge.",
         "severity": "HIGH"
       }
     },
@@ -301,9 +301,9 @@
         "ADR_IQR_OUTLIER"
       ],
       "ai_reasoning": {
-        "explanation": "The transaction's revenue and average daily rate (ADR) are identified as outliers based on interquartile range (IQR) analysis, indicating potential inconsistencies.",
-        "likely_cause": "The transaction may involve incorrect data entry or reporting errors, leading to unexpected revenue values.",
-        "corrective_action": "Review the transaction details against booking records for accuracy and verify if any discounts or promotions were applied that were not recorded.",
+        "explanation": "The transaction's revenue and average daily rate (ADR) are flagged as outliers based on interquartile range analysis.",
+        "likely_cause": "Possible data entry error or pricing mistake leading to an unusually high or low revenue and ADR.",
+        "corrective_action": "Review and verify the transaction details for accuracy, and adjust the revenue or ADR as necessary.",
         "severity": "MEDIUM"
       }
     },
@@ -317,9 +317,9 @@
         "ADR_IQR_OUTLIER"
       ],
       "ai_reasoning": {
-        "explanation": "The average daily rate (ADR) of $2500 is excessively high for a two-night stay, not aligning with typical hotel pricing.",
-        "likely_cause": "This may be due to a data entry error or a pricing strategy that is inconsistent with market standards.",
-        "corrective_action": "Verify and adjust the ADR for this booking to reflect typical market rates or investigate the pricing strategy and rationale for the charge.",
+        "explanation": "The average daily rate (ADR) of $2500 is significantly higher than typical rates, indicating an anomaly.",
+        "likely_cause": "The booking may involve an incorrect rate entry or be related to a premium service or suite that is not consistently priced.",
+        "corrective_action": "Verify the room type and pricing strategy to ensure the ADR is appropriate; if incorrect, adjust the rate accordingly.",
         "severity": "HIGH"
       }
     },
@@ -335,9 +335,9 @@
         "REVENUE_IQR_OUTLIER"
       ],
       "ai_reasoning": {
-        "explanation": "The transaction has negative revenue, zero room nights, and a check-in date that precedes the booking date.",
-        "likely_cause": "This could be due to a system error or incorrect data entry during the cancellation process.",
-        "corrective_action": "Investigate the transaction for data entry errors, rectify the dates, and ensure revenue reflects the correct amount after cancellations.",
+        "explanation": "The transaction has negative revenue and room nights of zero, which indicates a significant error in data entry or processing.",
+        "likely_cause": "The transaction may have been incorrectly recorded as a cancellation with an erroneous negative revenue value.",
+        "corrective_action": "Investigate the cancellation process to ensure proper handling of revenues; correct the revenue to reflect the correct cancellation policy or charge.",
         "severity": "HIGH"
       }
     },
@@ -350,10 +350,10 @@
         "ADR_IQR_OUTLIER"
       ],
       "ai_reasoning": {
-        "explanation": "The booking date is missing, which impacts the transaction's validity, and the ADR is flagged as an outlier.",
-        "likely_cause": "The absence of the booking date may be due to a data entry error or system glitch.",
-        "corrective_action": "Obtain the correct booking date from the source system and update the transaction record.",
-        "severity": "HIGH"
+        "explanation": "The transaction has a missing booking date, which is critical for validating the timeline of the booking.",
+        "likely_cause": "Data entry error or system malfunction resulting in missing booking date.",
+        "corrective_action": "Investigate the source of the missing booking date and input the correct information if available.",
+        "severity": "MEDIUM"
       }
     },
     {
@@ -365,9 +365,9 @@
       ],
       "anomalies": [],
       "ai_reasoning": {
-        "explanation": "The transaction has missing values for check-in date, room nights, and average daily rate, which are critical for validation.",
-        "likely_cause": "The transaction may not have been fully processed or entered into the system correctly.",
-        "corrective_action": "Obtain the missing details from the booking system or the customer and update the transaction accordingly.",
+        "explanation": "The transaction is flagged for missing values in check-in date, room nights, and ADR, which raises concerns about its validity.",
+        "likely_cause": "Data entry error during the booking process.",
+        "corrective_action": "Update the transaction with the correct check-in date, room nights, and ADR values, or investigate further for potential fraud.",
         "severity": "MEDIUM"
       }
     },
@@ -378,9 +378,9 @@
       ],
       "anomalies": [],
       "ai_reasoning": {
-        "explanation": "The transaction has been flagged as a duplicate transaction.",
-        "likely_cause": "A similar transaction with the same details may have been mistakenly entered or processed multiple times.",
-        "corrective_action": "Investigate the database for identical transaction entries and remove or rectify the duplicate.",
+        "explanation": "The transaction is flagged as a duplicate transaction.",
+        "likely_cause": "A previous identical transaction with the same details has been recorded.",
+        "corrective_action": "Investigate prior transactions to confirm a duplicate and remove the duplicate entry from the records.",
         "severity": "HIGH"
       }
     },
@@ -391,9 +391,9 @@
       ],
       "anomalies": [],
       "ai_reasoning": {
-        "explanation": "This transaction is flagged as a duplicate transaction.",
-        "likely_cause": "A duplicate entry was likely created due to a system error or human oversight during the booking process.",
-        "corrective_action": "Verify the transaction against other records to confirm it is a duplicate and remove the duplicate entry from the system.",
+        "explanation": "This transaction is flagged as a duplicate of another existing transaction.",
+        "likely_cause": "The transaction may have been accidentally processed twice due to a booking system error.",
+        "corrective_action": "Investigate the original transaction to confirm which instance is valid and remove the duplicate.",
         "severity": "HIGH"
       }
     },
@@ -405,9 +405,9 @@
       ],
       "anomalies": [],
       "ai_reasoning": {
-        "explanation": "The transaction has missing revenue and average daily rate (adr) values, which are critical for revenue assessment.",
-        "likely_cause": "Data entry error or system failure that did not capture the financial details of the transaction.",
-        "corrective_action": "Investigate the booking system for data entry issues and rectify the transaction by inputting the accurate revenue and adr values.",
+        "explanation": "The transaction is flagged due to missing revenue and average daily rate (adr) values.",
+        "likely_cause": "This indicates a potential oversight in the booking system or data entry process where mandatory fields were left unfilled.",
+        "corrective_action": "Investigate the booking entry process to ensure that revenue and adr are recorded correctly, and fix the data entry for this transaction.",
         "severity": "HIGH"
       }
     },
@@ -419,9 +419,9 @@
       ],
       "anomalies": [],
       "ai_reasoning": {
-        "explanation": "The transaction has missing values for room nights and average daily rate (ADR), which are essential for accurate revenue assessment.",
-        "likely_cause": "The booking system may have encountered an error or oversight during data entry, leading to incomplete transaction information.",
-        "corrective_action": "Review and complete the missing values for room nights and ADR based on historical data or customer booking details.",
+        "explanation": "The transaction is flagged due to missing values for room nights and average daily rate (ADR), which are critical for revenue validation.",
+        "likely_cause": "The missing values may indicate an issue during the data entry or integration process.",
+        "corrective_action": "Retrieve and input the missing room nights and ADR values to complete the transaction record.",
         "severity": "MEDIUM"
       }
     },
@@ -432,9 +432,9 @@
       ],
       "anomalies": [],
       "ai_reasoning": {
-        "explanation": "The check-in date is missing, which is critical for processing the transaction correctly.",
-        "likely_cause": "Data entry error or system integration issue leading to the lack of a check-in date.",
-        "corrective_action": "Obtain the correct check-in date from the customer or booking system and update the transaction.",
+        "explanation": "The check-in date is missing, which is essential for the transaction's validity.",
+        "likely_cause": "Data entry error or omission during booking process.",
+        "corrective_action": "Obtain and update the check-in date from the customer or booking system.",
         "severity": "MEDIUM"
       }
     }
