@@ -1,0 +1,368 @@
+[
+  {
+    "transaction_id": "T10",
+    "issue_count": 2,
+    "issues": [
+      {
+        "check": "NEGATIVE_REVENUE",
+        "column": "revenue",
+        "value": -200.0,
+        "description": "revenue is negative (-200.0)"
+      },
+      {
+        "check": "ADR_OUT_OF_RANGE",
+        "column": "revenue / room_nights",
+        "value": -100.0,
+        "description": "ADR = -100.0, expected between 20 and 2000"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T11",
+    "issue_count": 2,
+    "issues": [
+      {
+        "check": "MISSING_VALUE",
+        "column": "adr",
+        "value": null,
+        "description": "column 'adr' is null"
+      },
+      {
+        "check": "INVALID_ROOM_NIGHTS",
+        "column": "room_nights",
+        "value": 0.0,
+        "description": "room_nights is 0.0 \u2014 must be at least 1"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T12",
+    "issue_count": 2,
+    "issues": [
+      {
+        "check": "ZERO_REVENUE_CONFIRMED",
+        "column": "revenue",
+        "value": 0.0,
+        "description": "revenue is 0 but status is CONFIRMED"
+      },
+      {
+        "check": "ADR_OUT_OF_RANGE",
+        "column": "revenue / room_nights",
+        "value": 0.0,
+        "description": "ADR = 0.0, expected between 20 and 2000"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T13",
+    "issue_count": 1,
+    "issues": [
+      {
+        "check": "CHECKIN_BEFORE_BOOKING",
+        "column": "checkin_date",
+        "value": "2026-03-08",
+        "description": "checkin (2026-03-08) is before booking (2026-03-10)"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T14",
+    "issue_count": 1,
+    "issues": [
+      {
+        "check": "CHECKIN_BEFORE_BOOKING",
+        "column": "checkin_date",
+        "value": "2026-03-10",
+        "description": "checkin (2026-03-10) is before booking (2026-03-11)"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T16",
+    "issue_count": 2,
+    "issues": [
+      {
+        "check": "MISSING_VALUE",
+        "column": "adr",
+        "value": null,
+        "description": "column 'adr' is null"
+      },
+      {
+        "check": "INVALID_ROOM_NIGHTS",
+        "column": "room_nights",
+        "value": -2.0,
+        "description": "room_nights is -2.0 \u2014 must be at least 1"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T17",
+    "issue_count": 1,
+    "issues": [
+      {
+        "check": "DUPLICATE_TRANSACTION",
+        "column": "multiple",
+        "value": null,
+        "description": "looks like a duplicate \u2014 same hotel/customer/dates/revenue/nights/status"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T18",
+    "issue_count": 1,
+    "issues": [
+      {
+        "check": "DUPLICATE_TRANSACTION",
+        "column": "multiple",
+        "value": null,
+        "description": "looks like a duplicate \u2014 same hotel/customer/dates/revenue/nights/status"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T21",
+    "issue_count": 1,
+    "issues": [
+      {
+        "check": "ADR_OUT_OF_RANGE",
+        "column": "revenue / room_nights",
+        "value": 5000.0,
+        "description": "ADR = 5000.0, expected between 20 and 2000"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T22",
+    "issue_count": 1,
+    "issues": [
+      {
+        "check": "ADR_OUT_OF_RANGE",
+        "column": "revenue / room_nights",
+        "value": 4000.0,
+        "description": "ADR = 4000.0, expected between 20 and 2000"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T27",
+    "issue_count": 1,
+    "issues": [
+      {
+        "check": "SAME_DAY_BOOKING",
+        "column": "checkin_date",
+        "value": "2026-03-18",
+        "description": "booking and checkin on the same day \u2014 possible walk-in"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T28",
+    "issue_count": 1,
+    "issues": [
+      {
+        "check": "ADR_OUT_OF_RANGE",
+        "column": "revenue / room_nights",
+        "value": 100000.0,
+        "description": "ADR = 100000.0, expected between 20 and 2000"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T29",
+    "issue_count": 3,
+    "issues": [
+      {
+        "check": "MISSING_VALUE",
+        "column": "revenue",
+        "value": null,
+        "description": "column 'revenue' is null"
+      },
+      {
+        "check": "MISSING_VALUE",
+        "column": "adr",
+        "value": null,
+        "description": "column 'adr' is null"
+      },
+      {
+        "check": "INVALID_ROOM_NIGHTS",
+        "column": "room_nights",
+        "value": 0.0,
+        "description": "room_nights is 0.0 \u2014 must be at least 1"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T30",
+    "issue_count": 3,
+    "issues": [
+      {
+        "check": "MISSING_VALUE",
+        "column": "room_nights",
+        "value": null,
+        "description": "column 'room_nights' is null"
+      },
+      {
+        "check": "MISSING_VALUE",
+        "column": "adr",
+        "value": null,
+        "description": "column 'adr' is null"
+      },
+      {
+        "check": "NEGATIVE_REVENUE",
+        "column": "revenue",
+        "value": -500.0,
+        "description": "revenue is negative (-500.0)"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T43",
+    "issue_count": 1,
+    "issues": [
+      {
+        "check": "ADR_OUT_OF_RANGE",
+        "column": "revenue / room_nights",
+        "value": 2500.0,
+        "description": "ADR = 2500.0, expected between 20 and 2000"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T44",
+    "issue_count": 4,
+    "issues": [
+      {
+        "check": "MISSING_VALUE",
+        "column": "adr",
+        "value": null,
+        "description": "column 'adr' is null"
+      },
+      {
+        "check": "NEGATIVE_REVENUE",
+        "column": "revenue",
+        "value": -100.0,
+        "description": "revenue is negative (-100.0)"
+      },
+      {
+        "check": "INVALID_ROOM_NIGHTS",
+        "column": "room_nights",
+        "value": 0.0,
+        "description": "room_nights is 0.0 \u2014 must be at least 1"
+      },
+      {
+        "check": "CHECKIN_BEFORE_BOOKING",
+        "column": "checkin_date",
+        "value": "2026-03-20",
+        "description": "checkin (2026-03-20) is before booking (2026-03-26)"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T45",
+    "issue_count": 1,
+    "issues": [
+      {
+        "check": "MISSING_VALUE",
+        "column": "booking_date",
+        "value": null,
+        "description": "column 'booking_date' is null"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T46",
+    "issue_count": 3,
+    "issues": [
+      {
+        "check": "MISSING_VALUE",
+        "column": "checkin_date",
+        "value": null,
+        "description": "column 'checkin_date' is null"
+      },
+      {
+        "check": "MISSING_VALUE",
+        "column": "room_nights",
+        "value": null,
+        "description": "column 'room_nights' is null"
+      },
+      {
+        "check": "MISSING_VALUE",
+        "column": "adr",
+        "value": null,
+        "description": "column 'adr' is null"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T47",
+    "issue_count": 1,
+    "issues": [
+      {
+        "check": "DUPLICATE_TRANSACTION",
+        "column": "multiple",
+        "value": null,
+        "description": "looks like a duplicate \u2014 same hotel/customer/dates/revenue/nights/status"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T48",
+    "issue_count": 1,
+    "issues": [
+      {
+        "check": "DUPLICATE_TRANSACTION",
+        "column": "multiple",
+        "value": null,
+        "description": "looks like a duplicate \u2014 same hotel/customer/dates/revenue/nights/status"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T7",
+    "issue_count": 2,
+    "issues": [
+      {
+        "check": "MISSING_VALUE",
+        "column": "revenue",
+        "value": null,
+        "description": "column 'revenue' is null"
+      },
+      {
+        "check": "MISSING_VALUE",
+        "column": "adr",
+        "value": null,
+        "description": "column 'adr' is null"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T8",
+    "issue_count": 2,
+    "issues": [
+      {
+        "check": "MISSING_VALUE",
+        "column": "room_nights",
+        "value": null,
+        "description": "column 'room_nights' is null"
+      },
+      {
+        "check": "MISSING_VALUE",
+        "column": "adr",
+        "value": null,
+        "description": "column 'adr' is null"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T9",
+    "issue_count": 1,
+    "issues": [
+      {
+        "check": "MISSING_VALUE",
+        "column": "checkin_date",
+        "value": null,
+        "description": "column 'checkin_date' is null"
+      }
+    ]
+  }
+]

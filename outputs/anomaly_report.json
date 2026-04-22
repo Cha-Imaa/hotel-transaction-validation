@@ -1,0 +1,273 @@
+[
+  {
+    "transaction_id": "T10",
+    "anomaly_count": 2,
+    "anomalies": [
+      {
+        "check": "REVENUE_IQR_OUTLIER",
+        "column": "revenue",
+        "value": -200.0,
+        "direction": "LOW",
+        "description": "revenue -200.0 is LOW \u2014 IQR bounds [150.0, 1550.0]"
+      },
+      {
+        "check": "ADR_IQR_OUTLIER",
+        "column": "adr",
+        "value": -100.0,
+        "direction": "LOW",
+        "description": "ADR -100.00 is LOW \u2014 bounds [132.8, 547.0]"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T12",
+    "anomaly_count": 2,
+    "anomalies": [
+      {
+        "check": "REVENUE_IQR_OUTLIER",
+        "column": "revenue",
+        "value": 0.0,
+        "direction": "LOW",
+        "description": "revenue 0.0 is LOW \u2014 IQR bounds [150.0, 1550.0]"
+      },
+      {
+        "check": "ADR_IQR_OUTLIER",
+        "column": "adr",
+        "value": 0.0,
+        "direction": "LOW",
+        "description": "ADR 0.00 is LOW \u2014 bounds [132.8, 547.0]"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T19",
+    "anomaly_count": 1,
+    "anomalies": [
+      {
+        "check": "SAME_CUSTOMER_DATE_DIFF_REVENUE",
+        "column": "revenue",
+        "value": 800.0,
+        "direction": "INCONSISTENT",
+        "description": "customer C18 has bookings on the same date with different revenue values"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T20",
+    "anomaly_count": 1,
+    "anomalies": [
+      {
+        "check": "SAME_CUSTOMER_DATE_DIFF_REVENUE",
+        "column": "revenue",
+        "value": 850.0,
+        "direction": "INCONSISTENT",
+        "description": "customer C18 has bookings on the same date with different revenue values"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T21",
+    "anomaly_count": 2,
+    "anomalies": [
+      {
+        "check": "REVENUE_IQR_OUTLIER",
+        "column": "revenue",
+        "value": 5000.0,
+        "direction": "HIGH",
+        "description": "revenue 5000.0 is HIGH \u2014 IQR bounds [150.0, 1550.0]"
+      },
+      {
+        "check": "ADR_IQR_OUTLIER",
+        "column": "adr",
+        "value": 5000.0,
+        "direction": "HIGH",
+        "description": "ADR 5000.00 is HIGH \u2014 bounds [132.8, 547.0]"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T22",
+    "anomaly_count": 2,
+    "anomalies": [
+      {
+        "check": "REVENUE_IQR_OUTLIER",
+        "column": "revenue",
+        "value": 4000.0,
+        "direction": "HIGH",
+        "description": "revenue 4000.0 is HIGH \u2014 IQR bounds [150.0, 1550.0]"
+      },
+      {
+        "check": "ADR_IQR_OUTLIER",
+        "column": "adr",
+        "value": 4000.0,
+        "direction": "HIGH",
+        "description": "ADR 4000.00 is HIGH \u2014 bounds [132.8, 547.0]"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T23",
+    "anomaly_count": 2,
+    "anomalies": [
+      {
+        "check": "REVENUE_IQR_OUTLIER",
+        "column": "revenue",
+        "value": 100.0,
+        "direction": "LOW",
+        "description": "revenue 100.0 is LOW \u2014 IQR bounds [150.0, 1550.0]"
+      },
+      {
+        "check": "ADR_IQR_OUTLIER",
+        "column": "adr",
+        "value": 20.0,
+        "direction": "LOW",
+        "description": "ADR 20.00 is LOW \u2014 bounds [132.8, 547.0]"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T24",
+    "anomaly_count": 1,
+    "anomalies": [
+      {
+        "check": "ADR_IQR_OUTLIER",
+        "column": "adr",
+        "value": 25.0,
+        "direction": "LOW",
+        "description": "ADR 25.00 is LOW \u2014 bounds [132.8, 547.0]"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T26",
+    "anomaly_count": 1,
+    "anomalies": [
+      {
+        "check": "ADR_IQR_OUTLIER",
+        "column": "adr",
+        "value": 100.0,
+        "direction": "LOW",
+        "description": "ADR 100.00 is LOW \u2014 bounds [132.8, 547.0]"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T28",
+    "anomaly_count": 3,
+    "anomalies": [
+      {
+        "check": "REVENUE_IQR_OUTLIER",
+        "column": "revenue",
+        "value": 100000.0,
+        "direction": "HIGH",
+        "description": "revenue 100000.0 is HIGH \u2014 IQR bounds [150.0, 1550.0]"
+      },
+      {
+        "check": "REVENUE_ZSCORE_OUTLIER",
+        "column": "revenue",
+        "value": 100000.0,
+        "direction": "HIGH",
+        "description": "revenue z-score = 6.76 (threshold is 2.5)"
+      },
+      {
+        "check": "ADR_IQR_OUTLIER",
+        "column": "adr",
+        "value": 100000.0,
+        "direction": "HIGH",
+        "description": "ADR 100000.00 is HIGH \u2014 bounds [132.8, 547.0]"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T30",
+    "anomaly_count": 1,
+    "anomalies": [
+      {
+        "check": "REVENUE_IQR_OUTLIER",
+        "column": "revenue",
+        "value": -500.0,
+        "direction": "LOW",
+        "description": "revenue -500.0 is LOW \u2014 IQR bounds [150.0, 1550.0]"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T41",
+    "anomaly_count": 1,
+    "anomalies": [
+      {
+        "check": "REVENUE_IQR_OUTLIER",
+        "column": "revenue",
+        "value": 3000.0,
+        "direction": "HIGH",
+        "description": "revenue 3000.0 is HIGH \u2014 IQR bounds [150.0, 1550.0]"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T42",
+    "anomaly_count": 2,
+    "anomalies": [
+      {
+        "check": "REVENUE_IQR_OUTLIER",
+        "column": "revenue",
+        "value": 100.0,
+        "direction": "LOW",
+        "description": "revenue 100.0 is LOW \u2014 IQR bounds [150.0, 1550.0]"
+      },
+      {
+        "check": "ADR_IQR_OUTLIER",
+        "column": "adr",
+        "value": 100.0,
+        "direction": "LOW",
+        "description": "ADR 100.00 is LOW \u2014 bounds [132.8, 547.0]"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T43",
+    "anomaly_count": 2,
+    "anomalies": [
+      {
+        "check": "REVENUE_IQR_OUTLIER",
+        "column": "revenue",
+        "value": 5000.0,
+        "direction": "HIGH",
+        "description": "revenue 5000.0 is HIGH \u2014 IQR bounds [150.0, 1550.0]"
+      },
+      {
+        "check": "ADR_IQR_OUTLIER",
+        "column": "adr",
+        "value": 2500.0,
+        "direction": "HIGH",
+        "description": "ADR 2500.00 is HIGH \u2014 bounds [132.8, 547.0]"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T44",
+    "anomaly_count": 1,
+    "anomalies": [
+      {
+        "check": "REVENUE_IQR_OUTLIER",
+        "column": "revenue",
+        "value": -100.0,
+        "direction": "LOW",
+        "description": "revenue -100.0 is LOW \u2014 IQR bounds [150.0, 1550.0]"
+      }
+    ]
+  },
+  {
+    "transaction_id": "T45",
+    "anomaly_count": 1,
+    "anomalies": [
+      {
+        "check": "ADR_IQR_OUTLIER",
+        "column": "adr",
+        "value": 100.0,
+        "direction": "LOW",
+        "description": "ADR 100.00 is LOW \u2014 bounds [132.8, 547.0]"
+      }
+    ]
+  }
+]
